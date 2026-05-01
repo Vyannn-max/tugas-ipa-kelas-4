@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Sains: Gaya & Bentuk Benda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0fdf4; 
+            background-image: radial-gradient(#bbf7d0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .step-hidden {
+            display: none;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .radio-custom:checked + label {
+            background-color: #fef08a;
+            border-color: #eab308;
+            font-weight: bold;
+        }
+        @media print {
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body class="text-gray-800 pb-10">
+
+    <!-- Header -->
+    <header class="bg-green-500 text-white shadow-lg py-4 px-6 sticky top-0 z-50 border-b-4 border-green-700 no-print">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl md:text-3xl font-extrabold tracking-wide">🚀 Petualangan Sains SD</h1>
+            <div class="flex items-center gap-2">
+                <button onclick="showAdminPanel()" class="bg-green-700 hover:bg-green-800 px-3 py-1 rounded text-sm font-bold transition">🔓 Panel Guru</button>
+                <div id="user-badge" class="hidden bg-white text-green-700 px-4 py-1 rounded-full font-bold shadow-sm">
+                    Halo, <span id="display-name-header">Siswa</span>!
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto mt-8 px-4">
+        
+        <!-- SECTION 1: DATA DIRI -->
+        <section id="sec-data-diri" class="bg-white rounded-3xl shadow-xl border-4 border-blue-400 p-6 md:p-10 fade-in no-print">
+            <div class="text-center mb-8">
+                <div class="text-6xl mb-4">👋👦👧</div>
+                <h2 class="text-3xl font-bold text-blue-600 mb-2">Selamat Datang Ilmuwan Cilik!</h2>
+                <p class="text-lg text-gray-600">Sebelum mulai berpetualang, isi data dirimu dulu ya!</p>
+            </div>
+            
+            <div class="max-w-md mx-auto space-y-4">
+                <div>
+                    <label class="block text-xl font-bold text-gray-700 mb-2">Nama Lengkap:</label>
+                    <input type="text" id="input-nama" class="w-full text-lg px-4 py-3 rounded-xl border-2 border-blue-200 focus:border-blue-500 outline-none transition" placeholder="Contoh: Budi Santoso">
+                </div>
+                <div>
+                    <label class="block text-xl font-bold text-gray-700 mb-2">Kelas:</label>
+                    <select id="input-kelas" class="w-full text-lg px-4 py-3 rounded-xl border-2 border-blue-200 focus:border-blue-500 outline-none transition">
+                        <option value="">-- Pilih Kelas --</option>
+                        <option value="4A">Kelas 4A</option>
+                        <option value="4B">Kelas 4B</option>
+                        <option value="4C">Kelas 4C</option>
+                    </select>
+                </div>
+                <button onclick="startJourney()" class="w-full mt-6 bg-blue-500 hover:bg-blue-600 text-white text-xl font-bold py-4 rounded-xl shadow-[0_4px_0_rgb(37,99,235)] active:translate-y-1 transition-all">
+                    Mulai Belajar! 🚀
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 2: TUJUAN -->
+        <section id="sec-tujuan" class="step-hidden bg-white rounded-3xl shadow-xl border-4 border-purple-400 p-6 md:p-10 fade-in no-print">
+            <h2 class="text-3xl font-bold text-purple-600 mb-6 border-b-4 border-purple-200 pb-2 flex items-center"><span class="text-4xl mr-3">🎯</span> Tujuan Belajar</h2>
+            <div class="bg-purple-50 p-6 rounded-2xl border-2 border-purple-200 mb-6">
+                <ul class="space-y-3 text-lg">
+                    <li>✅ Mengetahui apa itu gaya.</li>
+                    <li>✅ Memahami bahwa gaya dapat mengubah bentuk suatu benda.</li>
+                    <li>✅ Membuktikan pengaruh gaya melalui eksperimen seru!</li>
+                </ul>
+            </div>
+            <div class="mt-8 flex justify-end">
+                <button onclick="nextStep('sec-materi')" class="bg-purple-500 hover:bg-purple-600 text-white text-xl font-bold py-3 px-8 rounded-xl shadow-[0_4px_0_rgb(147,51,234)] active:translate-y-1 transition-all">
+                    Lanjut ke Materi ➡️
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 3: MATERI & VIDEO -->
+        <section id="sec-materi" class="step-hidden bg-white rounded-3xl shadow-xl border-4 border-orange-400 p-6 md:p-10 fade-in no-print">
+            <h2 class="text-3xl font-bold text-orange-600 mb-6 border-b-4 border-orange-200 pb-2 flex items-center"><span class="text-4xl mr-3">📚</span> Materi & Video</h2>
+            <div class="prose max-w-none text-lg text-gray-700 mb-8 bg-orange-50 p-6 rounded-2xl border border-orange-100">
+                <p><strong>Gaya</strong> adalah tarikan atau dorongan. Salah satu pengaruh gaya adalah <strong>mengubah bentuk benda</strong>.</p>
+            </div>
+            <div class="aspect-video bg-gray-200 rounded-2xl overflow-hidden shadow-lg border-4 border-gray-300 relative">
+                <iframe class="w-full h-full absolute top-0 left-0" src="https://www.youtube.com/embed/51FrD6CjKfw" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="mt-8 flex justify-between">
+                <button onclick="prevStep('sec-tujuan')" class="bg-gray-400 text-white font-bold py-3 px-6 rounded-xl">⬅️ Kembali</button>
+                <button onclick="nextStep('sec-lkpd')" class="bg-orange-500 text-white font-bold py-3 px-8 rounded-xl">Ayo Praktik! ➡️</button>
+            </div>
+        </section>
+
+        <!-- SECTION 4: LKPD (VERSI SEBELUMNYA) -->
+        <section id="sec-lkpd" class="step-hidden bg-white rounded-3xl shadow-xl border-4 border-green-400 p-6 md:p-10 fade-in no-print">
+            <h2 class="text-3xl font-bold text-green-600 mb-6 border-b-4 border-green-200 pb-2 flex items-center"><span class="text-4xl mr-3">🧪</span> Lembar Kerja Peserta Didik (LKPD)</h2>
+            
+            <div class="bg-green-50 p-6 rounded-2xl border-2 border-green-200 mb-8">
+                <h3 class="text-2xl font-bold text-green-800 mb-2">Percobaan Mengubah Bentuk Benda</h3>
+                <p class="text-lg mb-4">Mari lakukan percobaan sederhana untuk membuktikan pengaruh gaya.</p>
+                <ul class="list-disc ml-6 text-lg space-y-1">
+                    <li>Remas kertas, tekan plastisin, injak botol, tarik karet, remas spons.</li>
+                </ul>
+            </div>
+
+            <!-- Tabel Pengamatan Kembali ke Versi Awal -->
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">Tabel Hasil Pengamatan:</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse border-2 border-green-300">
+                    <thead>
+                        <tr class="bg-green-200 text-green-900 text-lg">
+                            <th class="p-3 border border-green-300">Nama Benda</th>
+                            <th class="p-3 border border-green-300">Aksi (Gaya)</th>
+                            <th class="p-3 border border-green-300">Perubahan yang Terjadi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-white">
+                            <td class="p-3 border border-green-300 font-bold">📄 Kertas</td>
+                            <td class="p-3 border border-green-300">Diremas</td>
+                            <td class="p-3 border border-green-300"><input type="text" class="w-full p-2 border rounded" placeholder="..."></td>
+                        </tr>
+                        <tr class="bg-green-50">
+                            <td class="p-3 border border-green-300 font-bold">🟡 Plastisin</td>
+                            <td class="p-3 border border-green-300">Ditekan</td>
+                            <td class="p-3 border border-green-300"><input type="text" class="w-full p-2 border rounded" placeholder="..."></td>
+                        </tr>
+                        <tr class="bg-white">
+                            <td class="p-3 border border-green-300 font-bold">🍾 Botol Plastik</td>
+                            <td class="p-3 border border-green-300">Diinjak</td>
+                            <td class="p-3 border border-green-300"><input type="text" class="w-full p-2 border rounded" placeholder="..."></td>
+                        </tr>
+                        <tr class="bg-green-50">
+                            <td class="p-3 border border-green-300 font-bold">➰ Karet Gelang</td>
+                            <td class="p-3 border border-green-300">Ditarik</td>
+                            <td class="p-3 border border-green-300"><input type="text" class="w-full p-2 border rounded" placeholder="..."></td>
+                        </tr>
+                        <tr class="bg-white">
+                            <td class="p-3 border border-green-300 font-bold">🧽 Spons</td>
+                            <td class="p-3 border border-green-300">Diremas</td>
+                            <td class="p-3 border border-green-300"><input type="text" class="w-full p-2 border rounded" placeholder="..."></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-8 flex justify-between">
+                <button onclick="prevStep('sec-materi')" class="bg-gray-400 text-white font-bold py-3 px-6 rounded-xl">⬅️ Kembali</button>
+                <button onclick="nextStep('sec-evaluasi')" class="bg-green-500 text-white font-bold py-3 px-8 rounded-xl shadow-[0_4px_0_rgb(22,163,74)]">Lanjut Kuis! ➡️</button>
+            </div>
+        </section>
+
+        <!-- SECTION 5: EVALUASI (10 SOAL) -->
+        <section id="sec-evaluasi" class="step-hidden bg-white rounded-3xl shadow-xl border-4 border-red-400 p-6 md:p-10 fade-in no-print">
+            <h2 class="text-3xl font-bold text-red-600 mb-6 border-b-4 border-red-200 pb-2">📝 Kuis Evaluasi</h2>
+            <form id="quiz-form" class="space-y-6">
+                <!-- Soal dipertahankan (1-10) -->
+                <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+                    <p class="font-bold mb-3">1. Setiap tarikan atau dorongan disebut...</p>
+                    <div class="space-y-2">
+                        <input type="radio" name="q1" value="A" id="q1A" class="peer hidden radio-custom"><label for="q1A" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">A. Energi</label>
+                        <input type="radio" name="q1" value="B" id="q1B" class="peer hidden radio-custom"><label for="q1B" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">B. Gaya</label>
+                        <input type="radio" name="q1" value="C" id="q1C" class="peer hidden radio-custom"><label for="q1C" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">C. Usaha</label>
+                    </div>
+                </div>
+                <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+                    <p class="font-bold mb-3">2. Botol plastik penyok karena diinjak membuktikan gaya dapat...</p>
+                    <div class="space-y-2">
+                        <input type="radio" name="q2" value="A" id="q2A" class="peer hidden radio-custom"><label for="q2A" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">A. Mengubah warna</label>
+                        <input type="radio" name="q2" value="B" id="q2B" class="peer hidden radio-custom"><label for="q2B" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">B. Mengubah arah</label>
+                        <input type="radio" name="q2" value="C" id="q2C" class="peer hidden radio-custom"><label for="q2C" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">C. Mengubah bentuk</label>
+                    </div>
+                </div>
+                <!-- Tambahan Soal 3-10 sama seperti sebelumnya... -->
+                <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+                    <p class="font-bold mb-3">3. Pengrajin gerabah mengubah tanah liat menjadi kendi menggunakan gaya...</p>
+                    <div class="space-y-2">
+                        <input type="radio" name="q3" value="A" id="q3A" class="peer hidden radio-custom"><label for="q3A" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">A. Magnet</label>
+                        <input type="radio" name="q3" value="B" id="q3B" class="peer hidden radio-custom"><label for="q3B" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">B. Otot/Tekanan</label>
+                        <input type="radio" name="q3" value="C" id="q3C" class="peer hidden radio-custom"><label for="q3C" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">C. Listrik</label>
+                    </div>
+                </div>
+                <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+                    <p class="font-bold mb-3">4. Kaleng minuman jika diremas akan...</p>
+                    <div class="space-y-2">
+                        <input type="radio" name="q4" value="A" id="q4A" class="peer hidden radio-custom"><label for="q4A" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">A. Berubah bentuk</label>
+                        <input type="radio" name="q4" value="B" id="q4B" class="peer hidden radio-custom"><label for="q4B" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">B. Bertambah berat</label>
+                        <input type="radio" name="q4" value="C" id="q4C" class="peer hidden radio-custom"><label for="q4C" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">C. Meleleh</label>
+                    </div>
+                </div>
+                <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+                    <p class="font-bold mb-3">5. Karet gelang yang ditarik menunjukkan bahwa gaya dapat mengubah...</p>
+                    <div class="space-y-2">
+                        <input type="radio" name="q5" value="A" id="q5A" class="peer hidden radio-custom"><label for="q5A" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">A. Ukuran dan bentuk</label>
+                        <input type="radio" name="q5" value="B" id="q5B" class="peer hidden radio-custom"><label for="q5B" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">B. Massa benda</label>
+                        <input type="radio" name="q5" value="C" id="q5C" class="peer hidden radio-custom"><label for="q5C" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">C. Suhu benda</label>
+                    </div>
+                </div>
+                <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+                    <p class="font-bold mb-3">6. Spons jika diremas kemudian dilepas akan...</p>
+                    <div class="space-y-2">
+                        <input type="radio" name="q6" value="A" id="q6A" class="peer hidden radio-custom"><label for="q6A" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">A. Tetap gepeng</label>
+                        <input type="radio" name="q6" value="B" id="q6B" class="peer hidden radio-custom"><label for="q6B" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">B. Kembali ke bentuk semula</label>
+                        <input type="radio" name="q6" value="C" id="q6C" class="peer hidden radio-custom"><label for="q6C" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">C. Menjadi keras</label>
+                    </div>
+                </div>
+                <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+                    <p class="font-bold mb-3">7. Mobil ringsek akibat tabrakan membuktikan gaya dapat mengubah bentuk benda. Benar atau salah?</p>
+                    <div class="space-y-2">
+                        <input type="radio" name="q7" value="A" id="q7A" class="peer hidden radio-custom"><label for="q7A" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">A. Benar</label>
+                        <input type="radio" name="q7" value="B" id="q7B" class="peer hidden radio-custom"><label for="q7B" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">B. Salah</label>
+                    </div>
+                </div>
+                <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+                    <p class="font-bold mb-3">8. Saat membuat kue, adonan yang digulung menjadi panjang menggunakan pengaruh gaya...</p>
+                    <div class="space-y-2">
+                        <input type="radio" name="q8" value="A" id="q8A" class="peer hidden radio-custom"><label for="q8A" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">A. Mengubah arah</label>
+                        <input type="radio" name="q8" value="B" id="q8B" class="peer hidden radio-custom"><label for="q8B" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">B. Mengubah bentuk</label>
+                        <input type="radio" name="q8" value="C" id="q8C" class="peer hidden radio-custom"><label for="q8C" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">C. Mengubah warna</label>
+                    </div>
+                </div>
+                <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+                    <p class="font-bold mb-3">9. Benda yang mudah dibentuk karena lunak adalah...</p>
+                    <div class="space-y-2">
+                        <input type="radio" name="q9" value="A" id="q9A" class="peer hidden radio-custom"><label for="q9A" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">A. Plastisin</label>
+                        <input type="radio" name="q9" value="B" id="q9B" class="peer hidden radio-custom"><label for="q9B" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">B. Batu kali</label>
+                        <input type="radio" name="q9" value="C" id="q9C" class="peer hidden radio-custom"><label for="q9C" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">C. Kayu</label>
+                    </div>
+                </div>
+                <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+                    <p class="font-bold mb-3">10. Gaya gesek rem bertujuan untuk...</p>
+                    <div class="space-y-2">
+                        <input type="radio" name="q10" value="A" id="q10A" class="peer hidden radio-custom"><label for="q10A" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">A. Merusak ban</label>
+                        <input type="radio" name="q10" value="B" id="q10B" class="peer hidden radio-custom"><label for="q10B" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">B. Menghentikan gerak benda</label>
+                        <input type="radio" name="q10" value="C" id="q10C" class="peer hidden radio-custom"><label for="q10C" class="block p-2 border-2 rounded-lg cursor-pointer hover:bg-white">C. Merubah bentuk velg</label>
+                    </div>
+                </div>
+            </form>
+            <div class="mt-8 flex justify-between">
+                <button onclick="prevStep('sec-lkpd')" class="bg-gray-400 text-white font-bold py-3 px-6 rounded-xl">⬅️ Kembali</button>
+                <button onclick="submitQuiz()" class="bg-red-500 text-white font-bold py-3 px-8 rounded-xl shadow-[0_4px_0_rgb(185,28,28)] active:translate-y-1 transition-all">Selesai 🏁</button>
+            </div>
+        </section>
+
+        <!-- SECTION 6: REKAP HASIL (SISWA) -->
+        <section id="sec-rekap" class="step-hidden bg-white rounded-3xl shadow-xl border-4 border-blue-500 p-6 md:p-10 fade-in text-center">
+            <h2 class="text-4xl font-extrabold text-blue-600 mb-2 no-print">🎉 Hasil Belajar 🎉</h2>
+            <div class="bg-blue-50 rounded-3xl p-8 border-2 border-blue-200 inline-block w-full max-w-2xl shadow-inner mb-8">
+                <div class="text-left text-xl space-y-2 mb-6">
+                    <p><strong>Nama:</strong> <span id="rekap-nama" class="text-blue-700"></span></p>
+                    <p><strong>Kelas:</strong> <span id="rekap-kelas" class="text-blue-700"></span></p>
+                    <p class="mt-4 font-bold">Nilai Akhir:</p>
+                    <p id="rekap-nilai" class="text-7xl font-black text-green-500">0</p>
+                </div>
+                <div id="rekap-pesan" class="text-lg font-bold p-4 rounded-xl"></div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-center gap-4 no-print">
+                <button onclick="window.print()" class="bg-gray-800 text-white font-bold py-3 px-8 rounded-xl">🖨️ Cetak</button>
+                <button onclick="location.reload()" class="bg-blue-500 text-white font-bold py-3 px-8 rounded-xl">Beranda</button>
+            </div>
+        </section>
+
+        <!-- SECTION 7: PANEL GURU (REKAP KELAS) -->
+        <section id="sec-admin" class="step-hidden bg-white rounded-3xl shadow-xl border-4 border-gray-800 p-6 md:p-10 fade-in">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-4 border-gray-200 pb-2">📋 Rekap Nilai Satu Kelas</h2>
+            <div class="overflow-x-auto mb-6">
+                <table class="w-full text-left border-collapse border border-gray-300">
+                    <thead>
+                        <tr class="bg-gray-100 font-bold">
+                            <th class="p-3 border">No</th>
+                            <th class="p-3 border">Nama</th>
+                            <th class="p-3 border">Kelas</th>
+                            <th class="p-3 border">Nilai</th>
+                            <th class="p-3 border">Waktu</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-rekap-body"></tbody>
+                </table>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="clearData()" class="bg-red-500 text-white px-4 py-2 rounded font-bold">🗑️ Hapus Data</button>
+                <button onclick="showStep('sec-data-diri')" class="bg-gray-500 text-white px-4 py-2 rounded font-bold">Kembali</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        let studentData = { nama: '', kelas: '' };
+        const correctAnswers = {
+            q1: 'B', q2: 'C', q3: 'B', q4: 'A', q5: 'A',
+            q6: 'B', q7: 'A', q8: 'B', q9: 'A', q10: 'B'
+        };
+
+        function showStep(stepId) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('step-hidden'));
+            document.getElementById(stepId).classList.remove('step-hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextStep(stepId) { showStep(stepId); }
+        function prevStep(stepId) { showStep(stepId); }
+
+        function startJourney() {
+            const nama = document.getElementById('input-nama').value.trim();
+            const kelas = document.getElementById('input-kelas').value;
+            if (!nama || !kelas) { alert('Isi Nama dan Kelas!'); return; }
+            studentData.nama = nama;
+            studentData.kelas = kelas;
+            document.getElementById('display-name-header').innerText = nama;
+            document.getElementById('user-badge').classList.remove('hidden');
+            showStep('sec-tujuan');
+        }
+
+        function submitQuiz() {
+            const form = document.getElementById('quiz-form');
+            const formData = new FormData(form);
+            let score = 0;
+            let answered = 0;
+
+            for (let i = 1; i <= 10; i++) {
+                if (formData.has('q' + i)) {
+                    answered++;
+                    if (formData.get('q' + i) === correctAnswers['q' + i]) score += 10;
+                }
+            }
+
+            if (answered < 10 && !confirm('Belum semua dijawab. Tetap kumpulkan?')) return;
+
+            saveToDatabase(studentData.nama, studentData.kelas, score);
+            document.getElementById('rekap-nama').innerText = studentData.nama;
+            document.getElementById('rekap-kelas').innerText = studentData.kelas;
+            document.getElementById('rekap-nilai').innerText = score;
+            
+            const pesan = document.getElementById('rekap-pesan');
+            pesan.innerText = score >= 70 ? "Hebat! Kamu lulus materi ini! 🌟" : "Coba lagi ya, jangan menyerah! 💪";
+            pesan.className = score >= 70 ? "bg-green-100 text-green-700 p-4 rounded-xl" : "bg-red-100 text-red-700 p-4 rounded-xl";
+
+            showStep('sec-rekap');
+        }
+
+        function saveToDatabase(n, k, v) {
+            let data = JSON.parse(localStorage.getItem('ipa_scores')) || [];
+            data.push({ n, k, v, t: new Date().toLocaleString('id-ID') });
+            localStorage.setItem('ipa_scores', JSON.stringify(data));
+        }
+
+        function showAdminPanel() {
+            const pw = prompt("Sandi Guru:");
+            if (pw === "guruipa") {
+                const data = JSON.parse(localStorage.getItem('ipa_scores')) || [];
+                const tbody = document.getElementById('table-rekap-body');
+                tbody.innerHTML = data.length ? data.map((item, i) => `
+                    <tr>
+                        <td class="p-3 border">${i+1}</td>
+                        <td class="p-3 border font-bold">${item.n}</td>
+                        <td class="p-3 border">${item.k}</td>
+                        <td class="p-3 border text-blue-600 font-bold">${item.v}</td>
+                        <td class="p-3 border text-xs text-gray-500">${item.t}</td>
+                    </tr>
+                `).join('') : '<tr><td colspan="5" class="p-3 text-center">Belum ada data.</td></tr>';
+                showStep('sec-admin');
+            }
+        }
+
+        function clearData() { if(confirm("Hapus semua data kelas?")) { localStorage.removeItem('ipa_scores'); showAdminPanel(); } }
+    </script>
+</body>
+</html>
